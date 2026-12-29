@@ -37,7 +37,7 @@ export default function Hero() {
       >
 
         {/* LEFT CONTENT */}
-<div className="lg:col-span-8 flex flex-col justify-center">
+<div className="lg:col-span-8 flex flex-col justify-center pb-24 md:pb-28">
 
   {/* Heading */}
   <motion.h1
@@ -45,26 +45,25 @@ export default function Hero() {
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.9, delay: 0.2 }}
   className="
-    text-[55px]
-    xs:text-[60px]
-    sm:text-6xl
-    md:text-7xl
-    lg:text-8xl
-    xl:text-[110px]
+    text-[32px]
+    xs:text-[36px]
+    sm:text-4xl
+    md:text-5xl
+    lg:text-5xl
+    xl:text-[56px]
     font-light
-    leading-[1.05]
+    leading-[1.08]
     tracking-[-0.03em]
   "
 >
-  Crafting{" "}
+  Software{" "}
   <span className="italic font-serif text-gray-400">
-    Digital
-  </span>
-
+    Development
+  </span>{" "}
+  Company{" "}
   <br />
-
   <span className="font-semibold bg-gradient-to-b from-white via-white to-gray-500 bg-clip-text text-transparent">
-    Architectures
+    and Technology Partner
   </span>
 </motion.h1>
 
@@ -75,6 +74,40 @@ export default function Hero() {
     transition={{ duration: 1, delay: 0.5 }}
     className="
       mt-6 md:mt-10
+      text-gray-100
+      max-w-full sm:max-w-lg md:max-w-2xl
+      text-base sm:text-md md:text-lg lg:text-xl
+      leading-relaxed
+      font-normal
+      font-['Source_Serif_4',Georgia,serif]
+      tracking-[0.01em]
+    "
+  >
+    From custom software and web applications to mobile apps, SaaS platforms, e-commerce solutions and AI-powered systems.
+  </motion.p>
+  <motion.p
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 1, delay: 0.6 }}
+    className="
+      mt-4 md:mt-5
+      text-gray-100
+      max-w-full sm:max-w-lg md:max-w-2xl
+      text-base sm:text-md md:text-lg lg:text-xl
+      leading-relaxed
+      font-normal
+      font-['Source_Serif_4',Georgia,serif]
+      tracking-[0.01em]
+    "
+  >
+    We help businesses transform ideas, streamline operations and build scalable digital products. We combine technical expertise, thoughtful design and a business-first approach. Every solution aligns with your business goals.
+  </motion.p>
+  {/* <motion.p
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 1, delay: 0.7 }}
+    className="
+      mt-4 md:mt-5
       text-gray-300
       max-w-full sm:max-w-lg md:max-w-2xl
       text-base sm:text-lg md:text-xl lg:text-2xl
@@ -82,11 +115,8 @@ export default function Hero() {
       font-light
     "
   >
-    At Triserge Technologies, we turn ideas into fast, scalable digital products 
-    that drive real business growth. As a passionate startup, we thrive on 
-    innovation, agility, and creativity—helping businesses transform concepts 
-    into impactful solutions.
-  </motion.p>
+    We combine technical expertise, thoughtful design and a business-first approach. Every solution aligns with your business goals.
+  </motion.p> */}
 
 </div>
 
@@ -148,7 +178,7 @@ export default function Hero() {
               sm:text-[9px]
               md:text-xs
               tracking-[0.35em]
-              text-gray-400
+              text-teal-400
               uppercase
               leading-loose
             ">

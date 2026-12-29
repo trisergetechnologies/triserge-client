@@ -1,10 +1,11 @@
 // src/pages/About.tsx
 
 import { motion } from "framer-motion";
+import Collaboration from "../components/collaboration/Collaboration";
 
 export default function About() {
   return (
-    <section className="min-h-screen bg-neutral-950 text-white px-6 py-50 selection:bg-teal-500/30">
+    <section className="min-h-screen overflow-x-clip bg-neutral-950 text-white px-6 py-50 selection:bg-teal-500/30">
       <div className="max-w-6xl mx-auto">
 
         {/* Header Section */}
@@ -22,12 +23,7 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 gap-10">
             <p className="text-xl leading-relaxed text-slate-200">
-              We are a modern digital solutions company focused on building
-              <span className="text-white font-semibold">
-                {" "}scalable platforms
-              </span>
-              , high-performance applications, and intelligent systems that
-              help businesses thrive in the digital era.
+             Triserge Technologies is a software development company built around practical engineering, business understanding and meaningful collaboration. We work with businesses, startups and independent professionals to turn ideas into digital solutions which drives growth, scalability and authenticity.
             </p>
 
             <p className="text-lg leading-relaxed text-slate-300 border-l-2 border-slate-500 pl-6 italic">
@@ -41,8 +37,8 @@ export default function About() {
         {/* Stats Section */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
           {[
-            { value: "10+", label: "Projects Delivered" },
-            { value: "9+", label: "Happy Clients" },
+            { value: "50+", label: "Projects Delivered" },
+            { value: "20+", label: "Happy Clients" },
             { value: "2+", label: "Years Experience" },
             { value: "100%", label: "Client Satisfaction" },
           ].map((item, i) => (
@@ -64,6 +60,8 @@ export default function About() {
             </motion.div>
           ))}
         </div>
+
+        <Collaboration />
 
         {/* Core Pillars */}
         <div className="grid md:grid-cols-3 gap-8">

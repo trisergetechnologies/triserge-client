@@ -1,0 +1,396 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Briefcase,
+  ClipboardCheck,
+  GraduationCap,
+  Landmark,
+  MonitorPlay,
+  Presentation,
+  Rocket,
+  School,
+  Users,
+  Video,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import PageSeo from "../../components/seo/PageSeo";
+import {
+  BatchSchedulePreview,
+  EducationHeroVisual,
+  StudentProgressPreview,
+} from "../../components/servicepage/EducationVisuals";
+import FaqAccordion from "../../components/servicepage/FaqAccordion";
+import {
+  Breadcrumbs,
+  Eyebrow,
+  ProjectActions,
+  Reveal,
+  Section,
+  SectionHeader,
+  ServicePageShell,
+  type Crumb,
+} from "../../components/servicepage/ServicePageParts";
+import { buildServiceSchema } from "../../components/servicepage/structuredData";
+import { body, CONTACT_HREF, container, focusRing, h2, h3, serif, small } from "../../components/servicepage/styles";
+import TechnologyList from "../../components/servicepage/TechnologyList";
+import { serviceRoutes, SITE_URL } from "../services/serviceRoutes";
+import {
+  approach,
+  audiences,
+  challenges,
+  closing,
+  ctaLabel,
+  faqs,
+  features,
+  hero,
+  partnership,
+  related,
+  seo,
+  solutions,
+  technology,
+  understanding,
+} from "./educationContent";
+import { industryRoutes } from "./industryRoutes";
+
+const industry = industryRoutes.education;
+
+const breadcrumbs: Crumb[] = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services/" },
+  { label: industry.title, href: industry.path },
+];
+
+const baseSchema = buildServiceSchema({
+  name: "Education Software Development",
+  description: seo.description,
+  path: industry.path,
+  offerings: solutions.items,
+  audiences: audiences.items.map((item) => item.title),
+  breadcrumbs,
+  faqs: faqs.items,
+});
+
+const structuredData = {
+  ...baseSchema,
+  "@graph": baseSchema["@graph"].filter((node) => node["@type"] !== "FAQPage"),
+};
+
+const solutionIcons = [BookOpen, MonitorPlay, School, Presentation, ClipboardCheck, Users, GraduationCap, Rocket];
+const audienceIcons = [School, Landmark, Presentation, Rocket, Video, Briefcase];
+
+const itemTitle = "text-lg font-semibold leading-snug tracking-[-0.02em] text-[#111111]";
+const button = `group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition-colors duration-300 motion-reduce:transition-none sm:w-auto sm:text-base ${focusRing}`;
+const arrow = "h-4 w-4 shrink-0 transition-[translate] duration-300 motion-safe:group-hover:translate-x-1";
+
+export default function EducationEdTech() {
+  return (
+    <ServicePageShell>
+      <PageSeo
+        title={seo.title}
+        description={seo.description}
+        canonical={`${SITE_URL}${industry.path}`}
+        image={`${SITE_URL}${seo.image}`}
+        imageAlt={seo.imageAlt}
+        siteName="Triserge Technologies"
+        structuredData={structuredData}
+      />
+
+      <section aria-labelledby="service-hero" className="pb-20 pt-8 md:pb-28 md:pt-10">
+        <div className={container}>
+          <Breadcrumbs items={breadcrumbs} />
+          <div className="mt-10 md:mt-14">
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
+            <h1
+              id="service-hero"
+              className="text-pretty text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-[#111111] sm:text-5xl lg:text-[3.5rem]"
+            >
+              Education Software Development{" "}
+              <span className={`xl:block ${serif}`}>for Schools, Coaching Institutes &amp; EdTech Businesses</span>
+            </h1>
+          </div>
+          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6">
+              <div className={`space-y-4 ${body}`}>
+                {hero.paragraphs.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+              <ProjectActions className="mt-10" primaryLabel={ctaLabel} />
+            </div>
+            <div className="mx-auto w-full max-w-2xl lg:col-span-6 lg:max-w-none">
+              <EducationHeroVisual />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Section id="understanding" muted>
+        <div className="grid gap-12 xl:grid-cols-12 xl:gap-14">
+          <Reveal className="max-w-3xl xl:col-span-6 xl:max-w-none">
+            <h2 id="understanding" className={h2}>
+              {understanding.heading}
+            </h2>
+            <p className="mt-8 text-xl font-medium leading-relaxed tracking-[-0.015em] text-[#111111] sm:text-2xl">
+              {understanding.definition}
+            </p>
+            <div className={`mt-6 space-y-4 ${body}`}>
+              {understanding.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal className="xl:col-span-6" delay={0.1}>
+            <ul className="grid gap-px overflow-hidden rounded-2xl border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2">
+              {understanding.areas.map((area) => (
+                <li key={area.title} className="bg-white p-6">
+                  <span aria-hidden="true" className="mb-4 block h-1 w-8 rounded-full bg-teal-600" />
+                  <h3 className={itemTitle}>{area.title}</h3>
+                  <p className={`mt-2 ${small}`}>{area.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section id="solutions">
+        <SectionHeader id="solutions" heading={solutions.heading} intro={solutions.intro} />
+        <Reveal className="mt-12 md:mt-16">
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {solutions.items.map((item, i) => {
+              const Icon = solutionIcons[i];
+              return (
+                <li key={item.title} className="flex gap-4 border-t border-[#E5E5E5] py-7 sm:gap-5">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className={h3}>{item.title}</h3>
+                    <p className={`mt-2 ${small}`}>{item.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+      </Section>
+
+      <Section id="audiences" muted>
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <h2 id="audiences" className={h2}>
+                {audiences.heading}
+              </h2>
+              <p className={`mt-6 ${body}`}>{audiences.intro}</p>
+            </Reveal>
+            <Reveal className="mt-10" delay={0.1}>
+              <BatchSchedulePreview />
+            </Reveal>
+          </div>
+          <Reveal className="lg:col-span-7">
+            <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+              {audiences.items.map((item, i) => {
+                const Icon = audienceIcons[i];
+                return (
+                  <li key={item.title} className="border-t border-[#111111] pt-5">
+                    <Icon aria-hidden="true" className="mb-4 h-5 w-5 text-teal-700" />
+                    <h3 className={h3}>{item.title}</h3>
+                    <p className={`mt-2 ${small}`}>{item.description}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section id="features">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <Reveal>
+              <h2 id="features" className={h2}>
+                {features.heading}
+              </h2>
+              <p className={`mt-6 ${body}`}>{features.intro}</p>
+            </Reveal>
+            <Reveal className="mt-10 lg:sticky lg:top-44" delay={0.1}>
+              <StudentProgressPreview />
+            </Reveal>
+          </div>
+          <div className="space-y-10 lg:col-span-7">
+            {features.groups.map((group) => (
+              <Reveal key={group.title}>
+                <p className="border-b border-[#111111] pb-4 text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">
+                  {group.title}
+                </p>
+                <ul className="grid gap-x-8 sm:grid-cols-2">
+                  {group.items.map((item) => (
+                    <li key={item.title} className="border-b border-[#E5E5E5] py-5">
+                      <h3 className={itemTitle}>{item.title}</h3>
+                      <p className={`mt-1.5 ${small}`}>{item.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="technology" muted>
+        <SectionHeader id="technology" heading={technology.heading} intro={technology.intro} />
+        <Reveal className="mt-12 md:mt-16">
+          <TechnologyList categories={technology.categories} />
+        </Reveal>
+      </Section>
+
+      <Section id="challenges">
+        <SectionHeader id="challenges" heading={challenges.heading} intro={challenges.intro} />
+        <Reveal className="mt-12 md:mt-16">
+          <ul className="border-t border-[#111111]">
+            {challenges.items.map((item) => (
+              <li
+                key={item.title}
+                className="grid gap-3 border-b border-[#E5E5E5] py-6 md:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)] md:items-center md:gap-8"
+              >
+                <h3 className={h3}>{item.title}</h3>
+                <ArrowRight aria-hidden="true" className="hidden h-5 w-5 text-teal-700 md:block" />
+                <p className={small}>{item.description}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </Section>
+
+      <Section id="approach" muted>
+        <SectionHeader id="approach" heading={approach.heading} intro={approach.intro} />
+        <Reveal className="mt-12 md:mt-16">
+          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {approach.items.map((item, i) => (
+              <li key={item.title} className="flex gap-5">
+                <span
+                  aria-hidden="true"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-teal-600/40 bg-white text-sm font-semibold tabular-nums text-teal-700"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="pt-2">
+                  <h3 className={h3}>{item.title}</h3>
+                  <p className={`mt-2 ${small}`}>{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </Section>
+
+      <Section id="partnership">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="lg:col-span-5">
+            <h2 id="partnership" className={h2}>
+              {partnership.heading}
+            </h2>
+            <div className={`mt-6 space-y-4 ${body}`}>
+              {partnership.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal className="lg:col-span-7" delay={0.1}>
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {partnership.items.map((item) => (
+                <li key={item.title} className="border-l-2 border-teal-500 pl-5">
+                  <h3 className={itemTitle}>{item.title}</h3>
+                  <p className={`mt-2 ${small}`}>{item.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section id="related" muted>
+        <SectionHeader id="related" heading={related.heading} />
+        <Reveal className="mt-10 md:mt-14">
+          <ul className="border-t border-[#d9dede]">
+            {related.services.map(({ key, description }) => {
+              const target = serviceRoutes[key];
+              return (
+                <li
+                  key={key}
+                  className="group relative grid gap-2 border-b border-[#d9dede] py-6 md:grid-cols-12 md:items-baseline md:gap-8"
+                >
+                  <h3 className={`${h3} md:col-span-5`}>
+                    <Link
+                      to={target.path}
+                      className={`rounded transition-colors after:absolute after:inset-0 group-hover:text-teal-700 ${focusRing}`}
+                    >
+                      {target.title}
+                    </Link>
+                  </h3>
+                  <p className={`${small} md:col-span-6`}>{description}</p>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="hidden h-5 w-5 justify-self-end text-[#888888] transition-colors group-hover:text-teal-700 md:col-span-1 md:block"
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+      </Section>
+
+      <Section id="faq">
+        <div className="mx-auto max-w-4xl">
+          <Reveal>
+            <h2 id="faq" className={h2}>
+              {faqs.heading}
+            </h2>
+          </Reveal>
+          <Reveal className="mt-10 md:mt-14">
+            <FaqAccordion items={faqs.items} />
+          </Reveal>
+        </div>
+      </Section>
+
+      <section aria-labelledby="service-cta" className="pb-20 md:pb-28">
+        <div className={container}>
+          <Reveal className="rounded-3xl border border-teal-600/15 bg-[radial-gradient(ellipse_60%_90%_at_100%_0%,rgba(20,184,166,0.12),transparent_70%),linear-gradient(#f4f7f7,#f4f7f7)] px-6 py-12 sm:px-10 md:py-16 lg:px-14">
+            <div className="max-w-3xl">
+              <Eyebrow>{closing.eyebrow}</Eyebrow>
+              <h2 id="service-cta" className={h2}>
+                {closing.heading}
+              </h2>
+              <div className={`mt-6 max-w-2xl space-y-3 ${body}`}>
+                {closing.paragraphs.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <Link
+                  to={CONTACT_HREF}
+                  className={`${button} border-[#111111] bg-[#111111] text-white hover:border-teal-700 hover:bg-teal-700`}
+                >
+                  {ctaLabel}
+                  <ArrowRight aria-hidden="true" className={arrow} />
+                </Link>
+                <Link
+                  to="/services/"
+                  className={`${button} border-[#111111]/30 bg-white text-[#111111] hover:border-teal-700 hover:text-teal-700`}
+                >
+                  Explore Our Services
+                  <ArrowRight aria-hidden="true" className={arrow} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </ServicePageShell>
+  );
+}

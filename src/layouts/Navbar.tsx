@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 
 import { motion, AnimatePresence } from "framer-motion";
+import ServicesMegaMenu from "../components/megamenu/ServicesMegaMenu";
+import MobileServicesMenu from "../components/megamenu/MobileServicesMenu";
 
 /* ================= CONFIG ================= */
 
@@ -23,8 +25,6 @@ const NAV_LINKS = [
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Contact", href: "/contact" },
-  { name: "Our Team", href: "/team" },
-  
 ];
 
 const SOCIALS = [
@@ -190,19 +190,29 @@ export default function Navbar() {
             {/* DESKTOP NAV */}
 
             <div className="hidden md:flex gap-10">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`relative text-[11px] uppercase tracking-[0.2em] transition ${
-                    isActive(link.href)
-                      ? "text-teal-400"
-                      : "text-gray-400 hover:text-white"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const linkClass = `relative text-[11px] uppercase tracking-[0.2em] transition ${
+                  isActive(link.href)
+                    ? "text-teal-400"
+                    : "text-gray-400 hover:text-white"
+                }`;
+
+                if (link.href === "/services") {
+                  return (
+                    <ServicesMegaMenu
+                      key={link.name}
+                      label={link.name}
+                      className={`${linkClass} aria-expanded:text-teal-400`}
+                    />
+                  );
+                }
+
+                return (
+                  <Link key={link.name} to={link.href} className={linkClass}>
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* DESKTOP ACTIONS */}
@@ -238,7 +248,7 @@ export default function Navbar() {
         {isOpen && (
           <motion.div
             ref={menuRef}
-            className="fixed inset-0 bg-black z-[110] flex flex-col px-6 py-10"
+            className="fixed inset-0 bg-black z-[110] flex flex-col overflow-y-auto px-6 py-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -280,12 +290,20 @@ export default function Navbar() {
                     delay: i * 0.05,
                   }}
                 >
-                  <Link
-                    to={link.href}
-                    className="text-4xl text-white hover:text-teal-400 transition"
-                  >
-                    {link.name}
-                  </Link>
+                  {link.href === "/services" ? (
+                    <MobileServicesMenu
+                      label={link.name}
+                      className="text-4xl text-white hover:text-teal-400 transition"
+                      onNavigate={() => setIsOpen(false)}
+                    />
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-4xl text-white hover:text-teal-400 transition"
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </motion.div>
               ))}
             </div>
