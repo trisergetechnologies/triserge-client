@@ -28,7 +28,11 @@ app.use("/uploads", express.static("uploads"));
 
 app.use(
   cors({
-    origin: "http://localhost:3005",
+    origin: [
+      "https://triserge.com",
+      "https://www.triserge.com",
+      "http://localhost:3005",
+    ],
     credentials: true,
   })
 );

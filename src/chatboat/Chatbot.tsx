@@ -8,7 +8,7 @@ interface Message {
   message: string;
 }
 
-const API_URL = "https://triserge-backend.onrender.com";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);

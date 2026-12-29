@@ -45,7 +45,7 @@ export default function Contact() {
 
     try {
       const res = await fetch(
-        `https://triserge-backend.onrender.com/api/contact`,
+        `${import.meta.env.VITE_API_URL}/api/contact`,
         {
           method: "POST",
           headers: {

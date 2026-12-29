@@ -193,7 +193,7 @@ export default function Careers() {
       );
 
       const res = await fetch(
-        "https://triserge-backend.onrender.com/api/careers",
+        `${import.meta.env.VITE_API_URL}/api/careers`,
         {
           method: "POST",
           body: formData,
